@@ -4,6 +4,7 @@ import "./globals.css";
 import { SketchDefs } from "@/components/SketchDefs";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { ProfileChat } from "@/components/ai/ProfileChat";
 import { profile } from "@/lib/data";
 
 const poppins = Poppins({
@@ -51,6 +52,7 @@ export default function RootLayout({
         <Nav />
         {children}
         <Footer />
+        <ProfileChat />
       </body>
     </html>
   );

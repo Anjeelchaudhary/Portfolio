@@ -143,11 +143,12 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: "Projects coming soon",
-    date: "Coming soon",
-    blurb: "Project details coming soon.",
-    tags: [],
+    name: "Hamro Supervisor",
+    date: "University · 2nd year",
+    blurb: "A university project built to solve the difficulty students face in finding a supervisor's free time slot. It helps students and supervisors schedule project meetings efficiently, so students can complete their projects on time.",
+    tags: ["Student Meetings", "Supervisor Booking", "Scheduling"],
     color: "yellow",
+    link: "https://hamrosuperproject.vercel.app",
     featured: true,
   },
 ];

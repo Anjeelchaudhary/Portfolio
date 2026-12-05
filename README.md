@@ -11,6 +11,22 @@ npm run build    # production build
 npm start        # serve the production build
 ```
 
+## Profile assistant
+
+The chat widget answers questions using the profile, education, projects, and
+skills in [`lib/data.ts`](lib/data.ts). It uses the OpenAI API through a
+server-side Next.js route; the API key is never sent to the browser.
+
+1. Copy `.env.example` to `.env.local` and set `OPENAI_API_KEY` to your key.
+2. Optionally set `OPENAI_MODEL` to a model available to your OpenAI project.
+3. Run `npm run dev` to try the assistant locally.
+4. For deployment, use a host that runs Next.js server routes (such as Vercel)
+   and add the environment variables in the host's server settings.
+
+The site now needs a Next.js server deployment rather than static-only hosting.
+Keep the API key private, set usage limits in your OpenAI account, and never
+add the key to a `NEXT_PUBLIC_` variable.
+
 ## Editing your content
 
 **Everything is in one file:** [`lib/data.ts`](lib/data.ts). No component edits

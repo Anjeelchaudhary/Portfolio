@@ -11,7 +11,7 @@ import { RocketSticker, SealSticker } from "@/components/scrapbook/stickers";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Projects by Anjeel Chaudhary. More details coming soon.",
+  description: "Projects by Anjeel Chaudhary, including Hamro Super Project.",
 };
 
 export default function ProjectsPage() {

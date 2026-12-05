@@ -98,11 +98,30 @@ export function ProjectCard({
                 </LabelTape>
               ))}
             </ul>
-            {hasRepo(project) && <RepoTag href={project.repo} name={project.name} />}
+            <div className="ml-auto flex shrink-0 flex-wrap items-center justify-end gap-2">
+              {project.link && <LiveTag href={project.link} name={project.name} />}
+              {hasRepo(project) && <RepoTag href={project.repo} name={project.name} />}
+            </div>
           </div>
         </div>
       </article>
     </Reveal>
+  );
+}
+
+function LiveTag({ href, name }: { href: string; name: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`Visit ${name} (opens in a new tab)`}
+      className="rotate-[-2deg] rounded-sm transition-transform duration-200 hover:rotate-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none"
+    >
+      <span className="paper-kraft relative flex items-center gap-1 px-3 py-1 font-hand text-base font-bold leading-tight text-ink shadow-[0_1px_2px_rgba(40,25,10,0.3)]">
+        Visit site <span aria-hidden>↗</span>
+      </span>
+    </a>
   );
 }
 
