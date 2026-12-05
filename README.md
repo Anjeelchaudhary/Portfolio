@@ -14,18 +14,26 @@ npm start        # serve the production build
 ## Profile assistant
 
 The chat widget answers questions using the profile, education, projects, and
-skills in [`lib/data.ts`](lib/data.ts). It uses the OpenAI API through a
-server-side Next.js route; the API key is never sent to the browser.
+skills in [`lib/data.ts`](lib/data.ts). Gemini is the production provider. A
+local-only GitHub Copilot SDK provider is also available for development.
 
-1. Copy `.env.example` to `.env.local` and set `OPENAI_API_KEY` to your key.
-2. Optionally set `OPENAI_MODEL` to a model available to your OpenAI project.
-3. Run `npm run dev` to try the assistant locally.
-4. For deployment, use a host that runs Next.js server routes (such as Vercel)
+1. Copy `.env.example` to `.env.local` and set `GEMINI_API_KEY` to your key from
+   [Google AI Studio](https://aistudio.google.com/apikey).
+2. Set `CHAT_PROVIDER=gemini` to use Gemini (the default) and optionally change
+   `GEMINI_MODEL` to a model available to your Gemini API key.
+3. To test the Copilot SDK locally, set `CHAT_PROVIDER=copilot-sdk` and either
+   sign in with Copilot CLI credentials or set `COPILOT_GITHUB_TOKEN`. You need
+   a GitHub Copilot subscription for that authentication method; the optional
+   `COPILOT_MODEL` defaults to `auto`.
+4. Run `npm run dev` to try the assistant locally. Restart the server after
+   changing environment variables.
+5. For deployment, use a host that runs Next.js server routes (such as Vercel)
    and add the environment variables in the host's server settings.
 
-The site now needs a Next.js server deployment rather than static-only hosting.
-Keep the API key private, set usage limits in your OpenAI account, and never
-add the key to a `NEXT_PUBLIC_` variable.
+The Copilot SDK provider is deliberately disabled in production; use Gemini for
+the public site. Keep API keys private, set usage limits in Google AI Studio,
+and never add credentials to a `NEXT_PUBLIC_` variable. The Copilot SDK is
+different from GitHub Models, whose inference API has been retired.
 
 ## Editing your content
 

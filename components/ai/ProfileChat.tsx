@@ -121,9 +121,6 @@ export function ProfileChat() {
             className="flex-1 space-y-3 overflow-y-auto px-3 py-4"
             aria-live="polite"
           >
-            <div className="mr-6 rounded-lg border border-ink/10 bg-white/80 px-3 py-2 text-sm leading-relaxed text-ink">
-              This section is under maintenance under Anjeel and will activate this feature soon.
-            </div>
             {messages.map((message, index) => (
               <div
                 key={`${message.role}-${index}`}
